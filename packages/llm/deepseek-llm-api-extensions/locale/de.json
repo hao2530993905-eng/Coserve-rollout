@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CoServe AI API Erweiterung",
+    "description": "Erlauben Sie anderen Plugins, Erweiterungsfelder zu CoServe AI Modellanfragen hinzuzufügen."
+  }
+}

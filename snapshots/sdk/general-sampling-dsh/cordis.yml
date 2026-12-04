@@ -1,0 +1,27 @@
+# 普通 DSH 采样保留原生工具和提示词。
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: skill-filesystem
+  config:
+    includeDefaultRoots: false
+# The text-only fixture keeps filesystem tools; shell and skill catalogs vary by platform.
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: time-context
+  config:
+    timeZone: UTC
+- id: session-persistence-jsonl
+  config:
+    root: !!js coserveHomePath('sessions')
+    compression: none
+- insert:
+    - id: snapshot-clock
+      name: '../desktop-context/clock.mjs'
+    - id: general-sampling
+      name: './runtime.mjs'

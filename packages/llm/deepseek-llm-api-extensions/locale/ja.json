@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CoServe AI API 拡張",
+    "description": "他のプラグインが CoServe AI モデルのリクエストに拡張フィールドを追加できます。"
+  }
+}

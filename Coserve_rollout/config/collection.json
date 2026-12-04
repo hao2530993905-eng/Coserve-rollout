@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "policy": "2026-11-24-first-user-verbatim-v3",
+  "output_dir": "../通用数据获取/数据_原始任务",
+  "timeout_seconds": 300,
+  "stream_timeout_seconds": 0,
+  "low_speed_seconds": 60,
+  "retries": 3,
+  "read_workers": 8,
+  "progress_interval_seconds": 2,
+  "dependencies": {
+    "context_fields": ["context", "input_context"]
+  },
+  "source_record_counts": {
+    "long_transduction": {"train": 10000},
+    "long_translation": {"train": 4335},
+    "math_v4": {"train": 545431},
+    "multilingual_zh": {"code_zh": 154653, "math_zh": 88594, "stem_zh": 258069},
+    "agentic_v1": {"interactive_agent": 19028, "tool_calling": 316094},
+    "agentic_v2": {"interactive_agent": 278880}
+  },
+  "datasets": [
+    {
+      "id": "chat_v2",
+      "repo": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+      "revision": "1a9454ed054b8544503ab8d8c0a519d141a44c5b",
+      "category": "指令遵守",
+      "folder": "01_指令遵守",
+      "target": 3000,
+      "parts": [
+        {"split": "reasoning_off", "path": "data/reasoning_off.jsonl", "count": 1500, "type": "通用对话与指令遵循"},
+        {"split": "reasoning_on", "path": "data/reasoning_on.jsonl", "count": 1500, "type": "通用对话与指令遵循"}
+      ]
+    },
+    {
+      "id": "chat_v3",
+      "repo": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v3",
+      "revision": "be3b3e04ef605ac9d3f8f35b9d5a632f4a3a3402",
+      "category": "指令遵守",
+      "folder": "01_指令遵守",
+      "target": 3000,
+      "note": "chat 分片部分初始题面为 null；默认只从 instruction_following 取完整题面。",
+      "parts": [
+        {"split": "instruction_following", "path": "data/instruction_following.jsonl", "count": 3000, "type": "复杂指令与格式约束"}
+      ]
+    },
+    {
+      "id": "long_transduction",
+      "repo": "nvidia/Nemotron-SFT-Long-Context-Transduction-v1",
+      "revision": "90fa9816dd6e9a6bdb123a73fc1a2ed6408783e0",
+      "category": "长文本理解",
+      "folder": "02_长文本理解",
+      "target": 2000,
+      "parts": [
+        {"split": "train", "path": "data/train.jsonl", "count": 2000, "type": "长文本信息转换", "detail": "task_type"}
+      ]
+    },
+    {
+      "id": "long_translation",
+      "repo": "nvidia/Nemotron-SFT-Long-Context-Translation-PG19-v1",
+      "revision": "4b601663c57c9d83c667df7e40ca46c3ee98f2f6",
+      "category": "长文本理解",
+      "folder": "02_长文本理解",
+      "target": 2000,
+      "parts": [
+        {"split": "train", "path": "data/train.jsonl", "count": 2000, "type": "长文档翻译", "detail": "target_language"}
+      ]
+    },
+    {
+      "id": "math_v4",
+      "previous_fingerprints": ["d0f7fa42e5c885ea6c345abca94ad4d897fd1931895e60e758235dfc8fccf6cf"],
+      "repo": "nvidia/Nemotron-SFT-Math-v4",
+      "revision": "84d42ad0cb960f07f951b9baa9ed2b46a5a18c66",
+      "category": "通用推理能力",
+      "folder": "03_通用推理能力",
+      "target": 1000,
+      "note": "采集 COT 和 TIR 的首条用户题面，不附加原始工具定义；使用 harness 自带工具解题。",
+      "parts": [
+        {"split": "train", "config": "default", "backend": "viewer", "count": 1000, "type": "数学推理"}
+      ]
+    },
+    {
+      "id": "multilingual_zh",
+      "repo": "nvidia/Nemotron-SFT-Multilingual-v1",
+      "revision": "22c86505762a7c595abee309d720084351c9f4ba",
+      "category": "通用推理能力",
+      "folder": "03_通用推理能力",
+      "target": 5000,
+      "language": "zh",
+      "parts": [
+        {"split": "code_zh", "path": "data/super-v3_code_zh_translated_final.jsonl", "count": 1670, "type": "中文代码推理"},
+        {"split": "math_zh", "path": "data/super-v3_math_zh_translated_final.jsonl", "count": 1670, "type": "中文数学推理"},
+        {"split": "stem_zh", "path": "data/super-v3_stem_zh_translated_postedit_final.jsonl", "count": 1660, "type": "中文STEM推理"}
+      ]
+    },
+    {
+      "id": "agentic_v1",
+      "repo": "nvidia/Nemotron-Agentic-v1",
+      "revision": "650d590978ca35c8f1ecea2faf136e5fac421b62",
+      "category": "通用Agentic能力",
+      "folder": "04_通用Agentic能力",
+      "target": 10000,
+      "parts": [
+        {"split": "interactive_agent", "path": "data/interactive_agent.jsonl", "count": 5000, "type": "模拟多轮交互任务", "mode": "llm_simulated", "evidence": "https://huggingface.co/datasets/nvidia/Nemotron-Agentic-v1#interactive-agent"},
+        {"split": "tool_calling", "path": "data/tool_calling.jsonl", "count": 5000, "type": "模拟Function Calling", "mode": "llm_simulated", "evidence": "https://huggingface.co/datasets/nvidia/Nemotron-Agentic-v1#tool-calling"}
+      ]
+    },
+    {
+      "id": "agentic_v2",
+      "default_split": "interactive_agent",
+      "previous_fingerprints": ["09d6e8a8c08fe0184f312cb90aff66f279e4f964a6170292bf12abe30fbe2f3b", "808f9feb79556b20fbf088e3c4e4d06b16bcb8cf579acc8d780a01097fbcf68c"],
+      "repo": "nvidia/Nemotron-SFT-Agentic-v2",
+      "revision": "7c804833427f633ccd53b582dbf02525fd680f78",
+      "category": "通用Agentic能力",
+      "folder": "04_通用Agentic能力",
+      "target": 10000,
+      "note": "只下载模拟工具分片 interactive_agent；tool_calling 和 search 整个文件禁止下载。",
+      "excluded_parts": [
+        {"split": "tool_calling", "reason": "包含真实工具调用，按文件禁止下载。"},
+        {"split": "search", "reason": "包含真实工具调用，按文件禁止下载。"}
+      ],
+      "parts": [
+        {"split": "interactive_agent", "path": "data/interactive_agent.jsonl", "count": 10000, "type": "模拟多轮交互任务", "mode": "llm_simulated", "evidence": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf#page=24"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/shell/shell-env/README.md
+/:
+  en: c54342d0151b089c
+  zh: 9ad6284f24c5e3f6
+/deepseek-ai-dsh-shell-env:
+  en: d26b77029fa722ab
+  zh: 8e6bed763372b561
+/deepseek-ai-dsh-shell-env/summary:
+  en: 219d1434d457362e
+  zh: 54d77d634c6cc6a2
+/deepseek-ai-dsh-shell-env/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/deepseek-ai-dsh-shell-env/use-this-package:
+  en: 34d2f05183df200f
+  zh: 7753b97c91743901
+/deepseek-ai-dsh-shell-env/use-this-package/what-every-shell-call-receives:
+  en: eccd741c693868a9
+  zh: 9d8a8a47838186e1
+/deepseek-ai-dsh-shell-env/use-this-package/adding-your-own-environment-facts:
+  en: 21ef223626e35905
+  zh: 5c468055099b0135
+/deepseek-ai-dsh-shell-env/use-this-package/choosing-the-harness-home:
+  en: b264a7cf717258d9
+  zh: 47d7506bea2db618
+/deepseek-ai-dsh-shell-env/use-this-package/what-can-go-wrong:
+  en: ea702cd4253e406a
+  zh: ddf8e48d7144418f
+/deepseek-ai-dsh-shell-env/understand-the-implementation:
+  en: f782557ca8da3138
+  zh: e8f0082b9692cacc
+/deepseek-ai-dsh-shell-env/understand-the-implementation/design-philosophy:
+  en: aefe2967d2c1af1d
+  zh: 30a993d6b48b9a2a
+/deepseek-ai-dsh-shell-env/understand-the-implementation/source-map:
+  en: 72eba3bfadcfa581
+  zh: dcd83e02a1910f27
+/deepseek-ai-dsh-shell-env/understand-the-implementation/collection:
+  en: 0c2d7d5b2131630f
+  zh: b44d4f0ddf89421b
+/deepseek-ai-dsh-shell-env/further-exploration:
+  en: 058717d8b28f9e7d
+  zh: cffd11b0faa6f5a9
+/deepseek-ai-dsh-shell-env/model-experience:
+  en: 8acf3cd9aeef5f55
+  zh: 69725e78f73c2f16
+/deepseek-ai-dsh-shell-env/model-experience/kv-cache-effect:
+  en: e95e649f0410fa75
+  zh: b3d64877420b4c0d
+/deepseek-ai-dsh-shell-env/known-limitations-and-deferred-work:
+  en: f60668684f21e148
+  zh: 23bed647a3c26279
+/deepseek-ai-dsh-shell-env/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

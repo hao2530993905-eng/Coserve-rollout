@@ -1,0 +1,24 @@
+# 独立工具模拟场景，仅将任务声明的 counter 暴露给执行 Agent。
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-working-directory
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+- id: session-persistence-jsonl
+  config:
+    root: !!js coserveHomePath('sessions')
+    compression: none
+- insert:
+    - id: coserve-task-tools
+      name: './task-tools.mjs'

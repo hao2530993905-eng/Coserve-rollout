@@ -1,0 +1,4 @@
+# Install into the configured CAD Python only when these evaluator dependencies are absent.
+cadquery-ocp==7.9.3.1.1
+numpy==2.5.5
+pillow==13.0.0

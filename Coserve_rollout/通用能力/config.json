@@ -1,0 +1,118 @@
+{
+  "output": "data",
+  "timeout_seconds": 60,
+  "retries": 4,
+  "progress_interval_seconds": 2,
+  "datasets": [
+    {
+      "id": "chat_v2",
+      "repo": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+      "revision": "1a9454ed054b8544503ab8d8c0a519d141a44c5b",
+      "category": "指令遵守",
+      "folder": "01_指令遵守",
+      "simulated_tools": false,
+      "files": [
+        "data/reasoning_off.jsonl",
+        "data/reasoning_on.jsonl"
+      ]
+    },
+    {
+      "id": "chat_v3",
+      "repo": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v3",
+      "revision": "be3b3e04ef605ac9d3f8f35b9d5a632f4a3a3402",
+      "category": "指令遵守",
+      "folder": "01_指令遵守",
+      "simulated_tools": false,
+      "files": [
+        "data/chat.jsonl",
+        "data/instruction_following.jsonl"
+      ]
+    },
+    {
+      "id": "long_transduction",
+      "repo": "nvidia/Nemotron-SFT-Long-Context-Transduction-v1",
+      "revision": "90fa9816dd6e9a6bdb123a73fc1a2ed6408783e0",
+      "category": "长文本理解",
+      "folder": "02_长文本理解",
+      "simulated_tools": false,
+      "files": [
+        "data/train.jsonl"
+      ]
+    },
+    {
+      "id": "long_translation",
+      "repo": "nvidia/Nemotron-SFT-Long-Context-Translation-PG19-v1",
+      "revision": "4b601663c57c9d83c667df7e40ca46c3ee98f2f6",
+      "category": "长文本理解",
+      "folder": "02_长文本理解",
+      "simulated_tools": false,
+      "files": [
+        "data/train.jsonl"
+      ]
+    },
+    {
+      "id": "math_v4",
+      "repo": "nvidia/Nemotron-SFT-Math-v4",
+      "revision": "84d42ad0cb960f07f951b9baa9ed2b46a5a18c66",
+      "category": "通用推理能力",
+      "folder": "03_通用推理能力",
+      "simulated_tools": false,
+      "files": [
+        "data/train-00000-of-00012.parquet",
+        "data/train-00001-of-00012.parquet",
+        "data/train-00002-of-00012.parquet",
+        "data/train-00003-of-00012.parquet",
+        "data/train-00004-of-00012.parquet",
+        "data/train-00005-of-00012.parquet",
+        "data/train-00006-of-00012.parquet",
+        "data/train-00007-of-00012.parquet",
+        "data/train-00008-of-00012.parquet",
+        "data/train-00009-of-00012.parquet",
+        "data/train-00010-of-00012.parquet",
+        "data/train-00011-of-00012.parquet"
+      ]
+    },
+    {
+      "id": "multilingual_zh",
+      "repo": "nvidia/Nemotron-SFT-Multilingual-v1",
+      "revision": "22c86505762a7c595abee309d720084351c9f4ba",
+      "category": "通用推理能力",
+      "folder": "03_通用推理能力",
+      "simulated_tools": false,
+      "files": [
+        "data/super-v3_code_zh_translated_final.jsonl",
+        "data/super-v3_math_zh_translated_final.jsonl",
+        "data/super-v3_stem_zh_translated_postedit_final.jsonl"
+      ]
+    },
+    {
+      "id": "agentic_v1",
+      "repo": "nvidia/Nemotron-Agentic-v1",
+      "revision": "650d590978ca35c8f1ecea2faf136e5fac421b62",
+      "category": "通用Agentic能力",
+      "folder": "04_通用Agentic能力",
+      "simulated_tools": true,
+      "files": [
+        "data/interactive_agent.jsonl",
+        "data/tool_calling.jsonl"
+      ]
+    },
+    {
+      "id": "agentic_v2",
+      "repo": "nvidia/Nemotron-SFT-Agentic-v2",
+      "revision": "7c804833427f633ccd53b582dbf02525fd680f78",
+      "category": "通用Agentic能力",
+      "folder": "04_通用Agentic能力",
+      "simulated_tools": true,
+      "files": [
+        "data/interactive_agent.jsonl",
+        "data/search.jsonl",
+        "data/tool_calling.jsonl"
+      ],
+      "excluded_files": [
+        "data/search.jsonl",
+        "data/tool_calling.jsonl"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# 通用文本采样使用原始任务指令，不加载内置文件和终端工具。
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-working-directory
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+- id: sessions
+  config:
+    root: !!js coserveHomePath('sessions')
+    compression: none
+- insert:
+    - id: general-sampling
+      name: './runtime.mjs'

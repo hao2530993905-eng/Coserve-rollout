@@ -1,0 +1,8 @@
+version: 1
+scenario: general-sampling
+profile: sdk-minimal
+composition: sdk-general-sampling
+recording: authored
+header:
+  class: sdk-general-sampling
+  pin: true

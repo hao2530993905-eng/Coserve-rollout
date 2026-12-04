@@ -1,0 +1,8 @@
+version: 1
+scenario: general-sampling-dsh
+profile: sdk
+composition: sdk-general-sampling-dsh
+recording: authored
+header:
+  class: sdk-general-sampling-dsh
+  pin: true

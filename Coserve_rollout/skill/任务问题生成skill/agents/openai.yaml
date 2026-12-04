@@ -1,0 +1,3 @@
+interface:
+  display_name: "任务问题生成skill"
+  short_description: "生成 CAD/CAE 用户提示词、九列 CSV、环境脚本、rollout 审核规则与配套验收"

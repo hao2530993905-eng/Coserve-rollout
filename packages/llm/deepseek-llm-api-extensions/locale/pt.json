@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CoServe AI API extensão",
+    "description": "Permitir que outros plug-ins adicionem campos de extensão a CoServe AI solicitações de modelo."
+  }
+}

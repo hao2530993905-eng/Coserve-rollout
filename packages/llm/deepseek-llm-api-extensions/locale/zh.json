@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CoServe AI API 扩展",
+    "description": "允许其他插件向 CoServe AI 模型请求添加扩展字段。"
+  }
+}

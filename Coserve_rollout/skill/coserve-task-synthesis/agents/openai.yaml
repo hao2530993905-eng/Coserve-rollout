@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoServe 任务与评测程序生成"
+  short_description: "调研中文工程需求，合成任务并实现按场景初始化和规则验收的程序"
+  default_prompt: "使用 $coserve-task-synthesis 根据当前 CoServe 能力和中文用户需求，合成任务或补齐已有任务，同时生成可运行的场景初始化与 rubric 验收程序，并验证真实结果和错误反例。"

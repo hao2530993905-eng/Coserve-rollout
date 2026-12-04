@@ -1,0 +1,22 @@
+{
+  "initial": [
+    {
+      "name": "counter",
+      "description": "Increase the task counter and return its value.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "changes": []
+}

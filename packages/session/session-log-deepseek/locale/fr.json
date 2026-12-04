@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CoServe AI Importation du journal de session",
+    "description": "Lorsqu'ils sont activés, les journaux de session sont téléchargés sur CoServe AI avec les requêtes officielles du modèle API."
+  }
+}

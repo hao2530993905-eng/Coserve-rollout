@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CoServe AI 网页搜索与抓取 API",
+    "description": "通过 CoServe AI Search API 搜索网页、Fetch API 抓取网页正文。"
+  }
+}

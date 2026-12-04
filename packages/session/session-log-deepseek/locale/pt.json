@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CoServe AI Upload do registro da sessão",
+    "description": "Quando ativado, os logs de sessão são enviados para CoServe AI com solicitações de modelo oficial API."
+  }
+}

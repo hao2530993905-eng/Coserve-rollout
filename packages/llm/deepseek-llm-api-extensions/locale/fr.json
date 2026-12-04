@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CoServe AI API poste",
+    "description": "Autorisez d'autres plugins à ajouter des champs d'extension à CoServe AI requêtes de modèle."
+  }
+}

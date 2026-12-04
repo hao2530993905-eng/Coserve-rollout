@@ -1,0 +1,72 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "incremental": false,
+    "noEmit": true,
+    "rewriteRelativeImportExtensions": false
+  },
+  "include": [
+    "run.ts",
+    "sampling/*.ts",
+    "src/**/*.ts",
+    "scripts/**/*.ts"
+  ],
+  "references": [
+    { "path": "../packages/experimental/browser-use-runtime" },
+    { "path": "../packages/browser-use/browser-use" },
+    { "path": "../packages/interaction/user-questions" },
+    { "path": "../packages/sdk/client" },
+    {
+      "path": "../packages/api/session-controller/tsconfig.host.json"
+    },
+    {
+      "path": "../packages/boot/cmdline"
+    },
+    {
+      "path": "../packages/bundle/web-app"
+    },
+    {
+      "path": "../packages/client/connection/tsconfig.host.json"
+    },
+    {
+      "path": "../packages/context/castudio-context"
+    },
+    {
+      "path": "../packages/core/agent"
+    },
+    {
+      "path": "../packages/core/session"
+    },
+    {
+      "path": "../packages/core/tools"
+    },
+    {
+      "path": "../packages/interaction/user-approval"
+    },
+    {
+      "path": "../packages/llm/llm"
+    },
+    {
+      "path": "../packages/preset/agent-preset-registry"
+    },
+    {
+      "path": "../packages/subagent/subagent"
+    },
+    {
+      "path": "../packages/util/brand"
+    },
+    {
+      "path": "../packages/workspace/workspace"
+    },
+    {
+      "path": "../vendor/cordis"
+    },
+    {
+      "path": "../vendor/include"
+    },
+    {
+      "path": "../vendor/schemastery"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "pi-ai 模型适配",
+    "description": "通过 pi-ai 为 CoServe AI 连接模型。"
+  }
+}

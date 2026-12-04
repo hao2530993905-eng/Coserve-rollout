@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write README.md
+/coserve-ai:
+  en: 5bed6d4d42383933
+  zh: 79371f961fe58a37
+/coserve-ai/what-is-inside:
+  en: c7d551ba6f8b81db
+  zh: faf6ede0f0598937
+/coserve-ai/repository-layout:
+  en: e0b878e218330b9f
+  zh: f1bc240d5c7423f2
+/coserve-ai/requirements:
+  en: 67b3a49c20a1b123
+  zh: 841044c56eda7ebd
+/coserve-ai/run-the-desktop-app-from-source:
+  en: d73e7fe4f58aaa7e
+  zh: 5b7b5faa24eb0d9f
+/coserve-ai/run-the-web-ui:
+  en: fccc65a529523737
+  zh: f6870392e47cc277
+/coserve-ai/public-deployments:
+  en: 1142a779a3d9eddb
+  zh: fa32d7afa16d8270
+/coserve-ai/cad-workspace:
+  en: d05259c0ce0f415e
+  zh: 66fb24d87296befb
+/coserve-ai/package-a-windows-build:
+  en: c5ad34b23eb857ff
+  zh: 179c5592fb5c2093
+/coserve-ai/documentation:
+  en: c76ed584ef57aeae
+  zh: f1d12a8aea499aad
+/coserve-ai/license:
+  en: 555a0f7e31e14b6f
+  zh: 9984edab78eefe28

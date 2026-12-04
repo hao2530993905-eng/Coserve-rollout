@@ -1,0 +1,27 @@
+[
+  {
+    "id": "mock-notes",
+    "prompt": "帮我存一条便签：周五下午三点检查支架装配。存好后再查一下，确认没有记错。",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "notes_create",
+          "description": "保存便签，返回新便签的 id 和 text。",
+          "parameters": { "type": "object", "properties": { "text": { "type": "string", "minLength": 1 } }, "required": ["text"], "additionalProperties": false }
+        },
+        "outputSchema": { "type": "object", "properties": { "id": { "type": "string" }, "text": { "type": "string" } }, "required": ["id", "text"], "additionalProperties": false }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "notes_get",
+          "description": "按 id 查询便签，返回 id 和 text；不存在时报 NOT_FOUND。",
+          "parameters": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"], "additionalProperties": false }
+        }
+      }
+    ],
+    "context": { "data_mode": "synthetic", "rules": ["便签初始为空。创建后保存到 state.notes，分配唯一 id。查询只能返回已保存的便签。"] },
+    "initialState": { "notes": [] }
+  }
+]
