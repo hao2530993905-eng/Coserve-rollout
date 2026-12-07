@@ -6,42 +6,48 @@
 
 ## 命令
 
-以下命令均在 `D:\迅雷下载\Coserve Agent` 下运行。本目录的 `.venv` 已配置；重新创建环境时执行：
+以下命令适用于当前 Linux Bash 环境，直接使用系统 `python3`，无需创建或激活虚拟环境。先进入项目根目录：
 
-```powershell
-python -m venv .\Coserve_rollout\通用能力\.venv
-.\Coserve_rollout\通用能力\.venv\Scripts\python.exe -m pip install -r .\Coserve_rollout\通用能力\requirements.txt
+```bash
+cd '/dfs/data/liuhao/Coserve/Coserve Agent'
+```
+
+当前环境已具备下载所需的依赖；更换 Python 环境后如缺少依赖，执行：
+
+```bash
+python3 -m pip install -r ./Coserve_rollout/通用能力/requirements.txt
 ```
 
 查看数据文件：
 
-```powershell
-.\Coserve_rollout\通用能力\.venv\Scripts\python.exe -X utf8 .\Coserve_rollout\通用能力\download.py --list
+```bash
+python3 -X utf8 ./Coserve_rollout/通用能力/download.py --list
 ```
 
-从一个文件新增 1,000 条任务，默认保留已有数据并接着源断点下载：
+从一个文件新增 270,000 条任务，默认保留已有数据并接着源断点下载：
 
-```powershell
-.\Coserve_rollout\通用能力\.venv\Scripts\python.exe -X utf8 .\Coserve_rollout\通用能力\download.py `
-  --dataset agentic_v2 `
-  --file data/interactive_agent.jsonl `
+```bash
+python3 -X utf8 ./Coserve_rollout/通用能力/download.py \
+  --dataset agentic_v2 \
+  --file data/interactive_agent.jsonl \
   --count 270000
 ```
 
 不传 `--count` 则下载至所选源文件末尾。只传 `--dataset agentic_v1` 会遍历该数据集的所有开放文件；下载全部开放数据使用 `--all`：
 
-```powershell
-.\Coserve_rollout\通用能力\.venv\Scripts\python.exe -X utf8 .\Coserve_rollout\通用能力\download.py --all
+```bash
+python3 -X utf8 ./Coserve_rollout/通用能力/download.py --all
 ```
 
-当前 rollout 使用默认下载目录的示例：
+采样前先安装 rollout 的 Python 依赖，并按[采样说明](../README.md)完成 DSH 构建及模型配置。下载数据后，使用默认下载目录的示例：
 
-```powershell
-python -X utf8 .\Coserve_rollout\run.py `
-  --category agentic `
-  --dataset agentic_v1 `
-  --data-root '.\Coserve_rollout\通用能力\data' `
-  --limit 100 `
+```bash
+python3 -m pip install -r ./Coserve_rollout/requirements.txt
+python3 -X utf8 ./Coserve_rollout/run.py \
+  --category agentic \
+  --dataset agentic_v1 \
+  --data-root './Coserve_rollout/通用能力/data' \
+  --limit 100 \
   --user-agent
 ```
 
@@ -89,7 +95,6 @@ Chat v3 的 `chat.jsonl` 部分首条 user 在发布文件中就是 `null`，这
 │  ├─ transport.py             JSONL 字节续传、Parquet 行组读取
 │  └─ store.py                 断点、任务保存和 rollout 格式导出
 ├─ tests/test_download.py      输入、续传和当前采样读取兼容验证
-├─ .venv/                      本目录独立 Python 环境
 └─ data/
    ├─ 01_指令遵守/            每个数据集一份 CSV
    ├─ 02_长文本理解/
@@ -105,6 +110,6 @@ Chat v3 的 `chat.jsonl` 部分首条 user 在发布文件中就是 `null`，这
 
 验证脚本：
 
-```powershell
-.\Coserve_rollout\通用能力\.venv\Scripts\python.exe -B -X utf8 -m unittest discover -s .\Coserve_rollout\通用能力\tests -v
+```bash
+python3 -B -X utf8 -m unittest discover -s ./Coserve_rollout/通用能力/tests -v
 ```

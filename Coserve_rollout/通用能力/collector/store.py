@@ -91,12 +91,18 @@ class Store:
             self.db.close()
 
     def source(self, spec, file):
+        """读取源断点；仅在无扫描进度且无已保存任务时接受新版本。"""
         self.db.execute("INSERT OR IGNORE INTO sources(dataset, file, revision) VALUES (?,?,?)",
                         (spec["id"], file, spec["revision"]))
         state = dict(self.db.execute("SELECT * FROM sources WHERE dataset=? AND file=?", (spec["id"], file)).fetchone())
-        if state["revision"] != spec["revision"]:
-            raise ValueError("来源版本变化，请使用新输出目录或 --restart：" + file)
         state["skipped"] = json.loads(state["skipped"])
+        if state["revision"] != spec["revision"]:
+            if state["row"] or state["byte"] or state["eof"] or state["skipped"] or self.count(spec["id"], file):
+                raise ValueError("来源版本变化，请使用新输出目录或 --restart：" + file)
+            self.db.execute("UPDATE sources SET revision=?,batch_start=NULL,batch_amount=NULL WHERE dataset=? AND file=?",
+                            (spec["revision"], spec["id"], file))
+            state.update(revision=spec["revision"], batch_start=None, batch_amount=None)
+            print(f"{spec['id']}/{file}：旧来源尚无下载进度，已切换至配置中的新版本。", flush=True)
         return state
 
     def count(self, dataset, file=None):

@@ -6,8 +6,8 @@
   "datasets": [
     {
       "id": "chat_v2",
-      "repo": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
-      "revision": "1a9454ed054b8544503ab8d8c0a519d141a44c5b",
+      "repo": "HYUKI5/nvidia__Nemotron-SFT-Instruction-Following-Chat-v2",
+      "revision": "9ba84f74a08cb8f00789b3d119b2c40a74a8520f",
       "category": "指令遵守",
       "folder": "01_指令遵守",
       "simulated_tools": false,

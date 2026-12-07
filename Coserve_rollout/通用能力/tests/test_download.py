@@ -192,6 +192,47 @@ class DownloadTests(unittest.TestCase):
             download.collect(FakeClient(rows), store, self.spec, self.file, count=2)
             self.assertEqual(store.count(self.spec["id"]), 5)
 
+    def test_changed_revision_without_progress_switches_and_resumes_new_batch(self):
+        rows = [record(f"题目{i}", str(i)) for i in range(3)]
+        other_file = self.spec["files"][1]
+        changed = {**self.spec, "revision": "b" * 40}
+        with Store(self.root) as store:
+            download.collect(FakeClient([record("其他文件")]), store, self.spec, other_file, count=1)
+            with self.assertRaises(DownloadError):
+                download.collect(FakeClient(rows, 0), store, self.spec, self.file, count=3)
+        with Store(self.root) as store:
+            download.collect(FakeClient(rows), store, changed, self.file, count=2, max_scan=1)
+            self.assertEqual(store.count(changed["id"], self.file), 1)
+            self.assertEqual(store.source(changed, self.file)["batch_start"], 0)
+            self.assertEqual(store.source(changed, self.file)["batch_amount"], 2)
+        with Store(self.root) as store:
+            download.collect(FakeClient(rows), store, changed, self.file, count=2)
+            self.assertEqual(store.count(changed["id"], self.file), 2)
+            self.assertEqual(store.count(self.spec["id"], other_file), 1)
+            self.assertEqual(store.source(self.spec, other_file)["revision"], self.spec["revision"])
+
+    def test_changed_revision_with_saved_tasks_preserves_old_source(self):
+        changed = {**self.spec, "revision": "b" * 40}
+        with Store(self.root) as store:
+            download.collect(FakeClient([record()]), store, self.spec, self.file, count=1)
+            state = store.source(self.spec, self.file)
+            with self.assertRaisesRegex(ValueError, "来源版本变化"):
+                download.collect(FakeClient([record("新版本")]), store, changed, self.file, count=1)
+            self.assertEqual(store.source(self.spec, self.file), state)
+            self.assertEqual(store.count(self.spec["id"], self.file), 1)
+
+    def test_changed_revision_with_scanned_or_finished_empty_source_is_rejected(self):
+        changed = {**self.spec, "revision": "b" * 40}
+        for rows in ([record(None)], []):
+            with self.subTest(rows=len(rows)), tempfile.TemporaryDirectory(dir=self.root) as temporary:
+                with Store(Path(temporary)) as store:
+                    download.collect(FakeClient(rows), store, self.spec, self.file)
+                    state = store.source(self.spec, self.file)
+                    self.assertEqual(store.count(self.spec["id"], self.file), 0)
+                    with self.assertRaisesRegex(ValueError, "来源版本变化"):
+                        store.source(changed, self.file)
+                    self.assertEqual(store.source(self.spec, self.file), state)
+
     def test_more_requested_than_source_is_a_normal_eof(self):
         with Store(self.root) as store:
             download.collect(FakeClient([record()]), store, self.spec, self.file, count=100)
