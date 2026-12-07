@@ -1,21 +1,35 @@
 # 通用能力数据下载
 
-按[数据集汇总](../NVIDIA通用知识数据集汇总.md)下载初始任务输入，输出可以直接交给当前 `Coserve_rollout/run.py`。覆盖 8 个数据集、26 份源文件；按要求禁用 Agentic v2 的 `data/search.jsonl` 和 `data/tool_calling.jsonl`，其余 24 份开放。Multilingual 只配置中文文件，Math 的 12 份 Parquet 全部开放，使用通用 Parquet 读取流程。
+按[数据集汇总](NVIDIA通用知识数据集汇总.md)下载初始任务输入，输出可以直接交给当前 `Coserve_rollout/run.py`。覆盖 8 个数据集、26 份源文件；按要求禁用 Agentic v2 的 `data/search.jsonl` 和 `data/tool_calling.jsonl`，其余 24 份开放。Multilingual 只配置中文文件，Math 的 12 份 Parquet 全部开放，使用通用 Parquet 读取流程。
 
 每题保存首条 user 之前完整的 system/developer 指令、首条 user 文本、显式 tool schema、来源和必要的配套输入。原 assistant 消息、思维链、后续 user、工具返回结果和标准答案不落盘。原始 JSONL 按完整行流式读取；Parquet 按输入所在列和行组读取，嵌套消息只读取角色、内容及附件字段，排除独立的思维链和调用轨迹列，不缓存完整源文件。
 
 ## 命令
 
-以下命令适用于当前 Linux Bash 环境，直接使用系统 `python3`，无需创建或激活虚拟环境。先进入项目根目录：
+以下命令适用于 Linux Bash 环境，默认使用系统 `python3`。先进入克隆仓库的根目录，例如：
 
 ```bash
-cd '/dfs/data/liuhao/Coserve/Coserve Agent'
+cd '/path/to/Coserve-rollout'
 ```
 
-当前环境已具备下载所需的依赖；更换 Python 环境后如缺少依赖，执行：
+安装下载依赖：
 
 ```bash
 python3 -m pip install -r ./Coserve_rollout/通用能力/requirements.txt
+```
+
+按脚本中列出的顺序执行 20 项下载任务：
+
+```bash
+bash ./Coserve_rollout/通用能力/download_sequential.sh
+```
+
+脚本通过自身位置查找 `download.py`，仓库可以放在任意目录；默认写入本目录的 `data`。每项任务成功后才启动下一项，失败立即停止并返回失败状态。直接修改脚本中的命令即可调整顺序和数量；不带 `--count` 的任务会沿断点读取至源文件末尾。重复运行时，每项任务沿用下载器的续传和新增批次规则。
+
+如需指定 Python 解释器：
+
+```bash
+PYTHON=/path/to/python3 bash ./Coserve_rollout/通用能力/download_sequential.sh
 ```
 
 查看数据文件：
@@ -88,6 +102,7 @@ Chat v3 的 `chat.jsonl` 部分首条 user 在发布文件中就是 `null`，这
 ```text
 通用能力/
 ├─ download.py                 下载与查询入口
+├─ download_sequential.sh      按顺序执行预设下载任务，失败时停止
 ├─ config.json                 数据集、固定版本和源文件配置
 ├─ requirements.txt            Parquet 读取依赖
 ├─ collector/
